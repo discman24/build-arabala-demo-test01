@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Arabala – Your AI Co-Founder</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --amber: #F59E0B;
+      --amber-light: #FDE68A;
+      --amber-dark: #D97706;
+      --amber-50: #FFFBEB;
+      --dark: #1C1917;
+      --dark-2: #292524;
+      --mid: #44403C;
+      --muted: #78716C;
+      --light: #F5F5F4;
+      --white: #FFFFFF;
+      --radius: 16px;
+      --radius-sm: 8px;
+      --shadow: 0 4px 24px rgba(0,0,0,0.08);
+      --shadow-lg: 0 12px 48px rgba(0,0,0,0.12);
+      --font: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font);
+      background: var(--white);
+      color: var(--dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 clamp(1rem, 5vw, 3rem);
+      height: 68px;
+      background: rgba(255,255,255,0.9);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(245,158,11,0.15);
+    }
+
+    .nav-logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--dark);
+      text-decoration: none;
+      letter-spacing: -0.5px;
+    }
+
+    .nav-logo span { color: var(--amber); }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--mid);
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--amber-dark); }
+
+    .nav-cta {
+      background: var(--amber);
+      color: var(--dark) !important;
+      padding: 0.5rem 1.2rem;
+      border-radius: 50px;
+      font-weight: 700 !important;
+      transition: background 0.2s, transform 0.15s !important;
+    }
+
+    .nav-cta:hover {
+      background: var(--amber-dark) !important;
+      transform: translateY(-1px);
+    }
+
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 100px clamp(1rem, 6vw, 4rem) 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 80% 60% at 50% -10%, #FDE68A55 0%, transparent 70%),
+                  radial-gradient(ellipse 50% 40% at 90% 80%, #F59E0B22 0%, transparent 60%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--amber-50);
+      border: 1px solid var(--amber-light);
+      color: var(--amber-dark);
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.35rem 1rem;
+      border-radius: 50px;
+      margin-bottom: 1.5rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--amber);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.3); }
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 6vw, 5rem);
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: -2px;
+      color: var(--dark);
+      max-width: 780px;
+      margin-bottom: 1.25rem;
+    }
+
+    .hero h1 em {
+      font-style: normal;
+      color: var(--amber);
+    }
+
+    .hero p {
+      font-size: clamp(1rem, 2.2vw, 1.25rem);
+      color: var(--muted);
+      max-width: 560px;
+      margin-bottom: 2.5rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: var(--amber);
+      color: var(--dark);
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 0.85rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+      box-shadow: 0 4px 20px rgba(245,158,11,0.35);
+    }
+
+    .btn-primary:hover {
+      background: var(--amber-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 28px rgba(245,158,11,0.45);
+    }
+
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: transparent;
+      color: var(--mid);
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 0.85rem 1.5rem;
+      border-radius: 50px;
+      text-decoration: none;
+      border: 2px solid #E7E5E4;
+      cursor: pointer;
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .btn-ghost:hover {
+      border-color: var(--amber);
+      color: var(--amber-dark);
+    }
+
+    .hero-visual {
+      margin-top: 4rem;
+      width: 100%;
+      max-width: 900px;
+      background: var(--dark-2);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-lg), 0 0 0 1px rgba(255,255,255,0.05);
+      position: relative;
+    }
+
+    .window-bar {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-bottom: 1rem;
+    }
+
+    .dot { width: 12px; height: 12px; border-radius: 50%; }
+    .dot-r { background: #FF5F57; }
+    .dot-y { background: #FFBD2E; }
+    .dot-g { background: #28C941; }
+
+    .chat-area {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .msg {
+      display: flex;
+      gap: 0.75rem;
+      align-items: flex-start;
+    }
+
+    .msg-avatar {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .msg-avatar.user { background: var(--amber); color: var(--dark); }
+    .msg-avatar.ai { background: var(--mid); color: var(--white); }
+
+    .msg-bubble {
+      background: #3D3835;
+      color: #E7E5E4;
+      border-radius: 12px;
+      padding: 0.65rem 1rem;
+      font-size: 0.9rem;
+      max-width: 75%;
+      line-height: 1.5;
+    }
+
+    .msg-bubble.user-bubble { background: var(--amber); color: var(--dark); }
+
+    .msg-bubble .highlight { color: var(--amber-light); font-weight: 600; }
+    .msg-bubble .code-tag {
+      display: inline-block;
+      background: rgba(245,158,11,0.2);
+      color: var(--amber-light);
+      border-radius: 4px;
+      padding: 0 6px;
+      font-family: monospace;
+      font-size: 0.82rem;
+    }
+
+    .msg.right { flex-direction: row-reverse; }
+    .msg.right .msg-bubble { }
+
+    /* ── SECTIONS SHARED ── */
+    section { padding: clamp(4rem, 8vw, 7rem) clamp(1rem, 6vw, 4rem); }
+
+    .section-label {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--amber-dark);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 3rem);
+      font-weight: 900;
+      letter-spacing: -1px;
+      line-height: 1.15;
+      color: var(--dark);
+      margin-bottom: 0.75rem;
+    }
+
+    .section-sub {
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 520px;
+    }
+
+    /* ── HOW IT WORKS ── */
+    .hiw {
+      background: var(--light);
+    }
+
+    .hiw-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .hiw-header { margin-bottom: 3.5rem; }
+
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .step {
+      background: var(--white);
+      border-radius: var(--radius);
+      padding: 2rem;
+      box-shadow: var(--shadow);
+      position: relative;
+      transition: transform 0.25s, box-shadow 0.25s;
+      border: 1px solid transparent;
+    }
+
+    .step:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--amber-light);
+    }
+
+    .step-num {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: 48px; height: 48px;
+      border-radius: 14px;
+      background: var(--amber);
+      color: var(--dark);
+      font-size: 1.25rem;
+      font-weight: 900;
+      margin-bottom: 1.25rem;
+    }
+
+    .step-icon { font-size: 1.4rem; }
+
+    .step h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 0.5rem;
+    }
+
+    .step p {
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .step-connector {
+      display: none;
+    }
+
+    @media (min-width: 900px) {
+      .steps { grid-template-columns: 1fr 1fr 1fr; }
+    }
+
+    /* ── SAMPLE APPS ── */
+    .apps-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .apps-header {
+      margin-bottom: 3rem;
+    }
+
+    .apps-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .app-card {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid #E7E5E4;
+      transition: transform 0.25s, box-shadow 0.25s, border-color 0.2s;
+      background: var(--white);
+      cursor: pointer;
+    }
+
+    .app-card:hover {
+      transform: translateY(-5px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--amber);
+    }
+
+    .app-thumb {
+      height: 180px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .app-thumb::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: inherit;
+      filter: brightness(0.9);
+      z-index: -1;
+    }
+
+    .app-body { padding: 1.25rem 1.5rem 1.5rem; }
+
+    .app-tag {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      background: var(--amber-50);
+      color: var(--amber-dark);
+      border-radius: 50px;
+      padding: 0.2rem 0.7rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .app-body h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--dark);
+      margin-bottom: 0.35rem;
+    }
+
+    .app-body p {
+      font-size: 0.88rem;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .app-meta {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      margin-top: 1rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .app-meta::before {
+      content: '';
+      display: inline-block;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #22C55E;
+    }
+
+    /* ── SOCIAL PROOF ── */
+    .proof {
+      background: var(--dark);
+      color: var(--white);
+    }
+
+    .proof-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .proof .section-title { color: var(--white); }
+    .proof .section-sub { color: #A8A29E; margin: 0 auto 3rem; }
+
+    .stats {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 3rem;
+      margin-bottom: 3.5rem;
+    }
+
+    .stat { text-align: center; }
+
+    .stat-num {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      font-weight: 900;
+      color: var(--amber);
+      letter-spacing: -2px;
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.9rem;
+      color: #A8A29E;
+      margin-top: 0.3rem;
+    }
+
+    .quotes {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.25rem;
+      text-align: left;
+    }
+
+    .quote {
+      background: #292524;
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      border: 1px solid #3D3835;
+      transition: border-color 0.2s;
+    }
+
+    .quote:hover { border-color: var(--amber); }
+
+    .quote-text {
+      font-size: 0.95rem;
+      color: #D6D3D1;
+      line-height: 1.65;
+      margin-bottom: 1.25rem;
+    }
+
+    .quote-text::before { content: '"'; color: var(--amber); font-size: 1.4rem; }
+    .quote-text::after  { content: '"'; color: var(--amber); font-size: 1.4rem; }
+
+    .quote-author {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .avatar {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.85rem;
+      flex-shrink: 0;
+    }
+
+    .quote-name { font-weight: 700; font-size: 0.9rem; color: var(--white); }
+    .quote-role { font-size: 0.8rem; color: #78716C; }
+
+    /* ── CTA ── */
+    .cta-section {
+      background: linear-gradient(135deg, var(--amber) 0%, #FCD34D 100%);
+      text-align: center;
+    }
+
+    .cta-inner {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .cta-section h2 {
+      font-size: clamp(2rem, 4.5vw, 3.5rem);
+      font-weight: 900;
+      color: var(--dark);
+      letter-spacing: -1.5px;
+      line-height: 1.1;
+      margin-bottom: 1rem;
+    }
+
+    .cta-section p {
+      font-size: 1.1rem;
+      color: #78350F;
+      margin-bottom: 2.5rem;
+    }
+
+    .cta-form {
+      display: flex;
+      gap: 0.75rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .cta-input {
+      flex: 1 1 260px;
+      max-width: 340px;
+      padding: 0.9rem 1.25rem;
+      border-radius: 50px;
+      border: 2px solid rgba(255,255,255,0.7);
+      background: rgba(255,255,255,0.8);
+      font-size: 1rem;
+      color: var(--dark);
+      outline: none;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .cta-input::placeholder { color: #A8A29E; }
+
+    .cta-input:focus {
+      border-color: var(--amber-dark);
+      background: var(--white);
+    }
+
+    .btn-dark {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--dark);
+      color: var(--white);
+      font-weight: 800;
+      font-size: 1rem;
+      padding: 0.9rem 2rem;
+      border-radius: 50px;
+      border: none;
+      cursor: pointer;
+      transition: background 0.2s, transform 0.15s;
+    }
+
+    .btn-dark:hover {
+      background: var(--dark-2);
+      transform: translateY(-2px);
+    }
+
+    .cta-note {
+      margin-top: 1.25rem;
+      font-size: 0.82rem;
+      color: #92400E;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--dark-2);
+      color: #78716C;
+      padding: 2.5rem clamp(1rem, 6vw, 4rem);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.88rem;
+    }
+
+    footer .foot-logo {
+      font-weight: 800;
+      color: var(--white);
+      font-size: 1.15rem;
+      text-decoration: none;
+    }
+
+    footer .foot-logo span { color: var(--amber); }
+
+    footer .foot-links {
+      display: flex;
+      gap: 1.5rem;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    footer .foot-links a {
+      color: #78716C;
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+
+    footer .foot-links a:hover { color: var(--amber); }
+
+    /* ── SCROLL ANIMATION ── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: none;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav role="navigation" aria-label="Main navigation">
+  <a class="nav-logo" href="#" aria-label="Arabala home">Ara<span>bala</span></a>
+  <ul class="nav-links">
+    <li><a href="#how-it-works">How it works</a></li>
+    <li><a href="#apps">Sample apps</a></li>
+    <li><a href="#cta" class="nav-cta">Get early access →</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero" aria-label="Hero">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <span class="hero-badge" role="status">Now in early access</span>
+  <h1>Your <em>AI co-founder</em><br/>builds apps while you sleep</h1>
+  <p>Describe your idea in plain English. Arabala designs, codes, and ships a working app—no technical skills required.</p>
+  <div class="hero-actions">
+    <a href="#cta" class="btn-primary">
+      ✦ Start building free
+    </a>
+    <a href="#how-it-works" class="btn-ghost">
+      See how it works ↓
+    </a>
+  </div>
+
+  <div class="hero-visual reveal" aria-label="Product preview" role="img">
+    <div class="window-bar" aria-hidden="true">
+      <span class="dot dot-r"></span>
+      <span class="dot dot-y"></span>
+      <span class="dot dot-g"></span>
+    </div>
+    <div class="chat-area">
+      <div class="msg right">
+        <div class="msg-avatar user" aria-hidden="true">You</div>
+        <div class="msg-bubble user-bubble">I want a subscription box tracker app for my small business. Customers can manage their boxes and pause anytime.</div>
+      </div>
+      <div class="msg">
+        <div class="msg-avatar ai" aria-hidden="true">AI</div>
+        <div class="msg-bubble">Got it! I'm spinning up <span class="highlight">BoxFlow</span> — a subscription management app with a customer portal, pause controls, and a <span class="code-tag">/admin</span> dashboard. Deploying now… ⚡</div>
+      </div>
+      <div class="msg">
+        <div class="msg-avatar ai" aria-hidden="true">AI</div>
+        <div class="msg-bubble">✅ Your app is <span class="highlight">live at boxflow.arabala.app</span>. It includes Stripe billing, email notifications, and a mobile-friendly UI. Want to tweak anything?</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── HOW IT WORKS ── -->
+<section class="hiw" id="how-it-works" aria-labelledby="hiw-title">
+  <div class="hiw-inner">
+    <div class="hiw-header reveal">
+      <span class="section-label">How it works</span>
+      <h2 class="section-title" id="hiw-title">Three steps from idea<br/>to live app</h2>
+      <p class="section-sub">No wireframes, no developers, no waiting weeks. Just describe and launch.</p>
+    </div>
+    <div class="steps">
+      <article class="step reveal" tabindex="0">
+        <div class="step-num" aria-hidden="true"><span class="step-icon">💬</span></div>
+        <h3>1. Describe your idea</h3>
+        <p>Chat with Arabala like you would a co-founder. Tell it what your app should do, who it's for, and what problem it solves. No jargon needed.</p>
+      </article>
+      <article class="step reveal" tabindex="0" style="transition-delay:0.1s">
+        <div class="step-num" aria-hidden="true"><span class="step-icon">⚙️</span></div>
+        <h3>2. Arabala builds it</h3>
+        <p>Your AI co-founder plans the architecture, writes production-quality code, sets up authentication, payments, and a database—automatically.</p>
+      </article>
+      <article class="step reveal" tabindex="0" style="transition-delay:0.2s">
+        <div class="step-num" aria-hidden="true"><span class="step-icon">🚀</span></div>
+        <h3>3. Ship & iterate</h3>
+        <p>Your app goes live on a custom URL in minutes. Keep chatting to add features, fix bugs, or pivot—Arabala updates and redeploys instantly.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ── SAMPLE APPS ── -->
+<section id="apps" aria-labelledby="apps-title">
+  <div class="apps-inner">
+    <div class="apps-header reveal">
+      <span class="section-label">Sample apps</span>
+      <h2 class="section-title" id="apps-title">Real apps built by real users</h2>
+      <p class="section-sub">Hundreds of ideas shipped, zero lines of code written by founders.</p>
+    </div>
+    <div class="apps-grid">
+      <article class="app-card reveal" tabindex="0" aria-label="WaitlistPro app">
+        <div class="app-thumb" style="background: linear-gradient(135deg, #FEF3C7, #FDE68A);">🎯</div>
+        <div class="app-body">
+          <span class="app-tag">SaaS</span>
+          <h3>WaitlistPro</h3>
+          <p>A viral waitlist platform with referral tracking, leaderboards, and automatic invite drips.</p>
+          <div class="app-meta">Live · Built in 18 minutes</div>
+        </div>
+      </article>
+      <article class="app-card reveal" tabindex="0" aria-label="PetCare Scheduler app" style="transition-delay:0.08s">
+        <div class="app-thumb" style="background: linear-gradient(135deg, #ECFDF5, #A7F3D0);">🐾</div>
+        <div class="app-body">
+          <span class="app-tag">Marketplace</span>
+          <h3>PetCare Scheduler</h3>
+          <p>A booking app connecting dog owners with local walkers. Includes maps, reviews, and Stripe payouts.</p>
+          <div class="app-meta">Live · Built in 31 minutes</div>
+        </div>
+      </article>
+      <article class="app-card reveal" tabindex="0" aria-label="CourseHive app" style="transition-delay:0.16s">
+        <div class="app-thumb" style="background: linear-gradient(135deg, #EFF6FF, #BFDBFE);">📚</div>
+        <div class="app-body">
+          <span class="app-tag">EdTech</span>
+          <h3>CourseHive</h3>
+          <p>A micro-course platform where creators publish video lessons and sell access with one-click checkout.</p>
+          <div class="app-meta">Live · Built in 27 minutes</div>
+        </div>
+      </article>
+      <article class="app-card reveal" tabindex="0" aria-label="MoodBoard CRM app" style="transition-delay:0.04s">
+        <div class="app-thumb" style="background: linear-gradient(135deg, #FDF4FF, #E9D5FF);">🎨</div>
+        <div class="app-body">
+          <span class="app-tag">Productivity</span>
+          <h3>MoodBoard CRM</h3>
+          <p>A visual CRM for freelance
